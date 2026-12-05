@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="serial-transport.js"></script>
     <script defer src="radio.js"></script>
+    <script defer src="microwave.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -199,6 +200,12 @@
         ><label class="check"><input id="hold" type="checkbox" />Max hold</label
         ><label class="check"><input id="autoscale" type="checkbox" />Auto scale</label>
         <div class="actions"><button id="pause" disabled>Pause</button><button id="clear">Clear</button></div>
+        <div class="divider"></div>
+        <div class="eyebrow">Microwave oven detector</div>
+        <div id="microwave" class="microwave" data-state="idle" role="status" aria-live="polite">
+          <span class="microwave-light"></span><span id="microwaveState">Select On-Chip Spectrum</span>
+        </div>
+        <p id="microwaveInfo" class="note"></p>
         <details id="gpioControls" hidden>
           <summary>GPIO</summary>
           <p class="gpio-help">Z: high impedance · 0: low · 1: high</p>

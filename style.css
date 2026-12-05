@@ -898,3 +898,31 @@ input.offband {
   outline: 2px solid currentColor;
   outline-offset: 1px;
 }
+
+.microwave {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-weight: 600;
+  grid-column: 1/-1;
+}
+.microwave-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #718096;
+}
+.microwave[data-state='clear'] .microwave-light {
+  background: var(--accent);
+}
+.microwave[data-state='unsure'] .microwave-light {
+  background: #e6b969;
+}
+.microwave[data-state='detected'] {
+  color: #ff6b5f;
+}
+.microwave[data-state='detected'] .microwave-light {
+  background: #ff6b5f;
+  box-shadow: 0 0 12px #ff6b5f90;
+}

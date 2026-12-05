@@ -85,6 +85,7 @@ function loopFixture(frames, { rowMs = 20, change = false } = {}) {
       maxHold: false,
     }),
     specToDbfs: (bins) => bins,
+    microwave: { reset() {}, add() {} },
   });
   const radio = vm.runInContext('radio', c);
   radio.spectrumContinuous = () => true;
