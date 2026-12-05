@@ -58,6 +58,8 @@ let connected = false,
   tuneFrequency = 2412,
   analogBandwidth = 20;
 let loopDone = Promise.resolve();
+const microwave = new MicrowaveDetector();
+new MicrowavePanel(microwave, $('microwave'), $('microwaveState'), $('microwaveInfo')).start();
 const spec = $('spectrum'),
   water = $('waterfall'),
   sc = spec.getContext('2d'),
@@ -1267,6 +1269,7 @@ async function specLoop() {
   specLast = null;
   specCount = [];
   specCov = null;
+  microwave.reset();
   const c = specConfig(),
     n = c.fft,
     rowMs = Number($('specRow').value),
@@ -1305,6 +1308,7 @@ async function specLoop() {
       else if (h.pairs && radio.spectrumContinuous(c.rate, n)) specCov = (h.ffts * n) / h.pairs;
       else specCov = null;
       const s = specToDbfs(bins, h.step, n);
+      microwave.add(h.t, h.pairs / c.rate, s, c.frequency * 1e6, c.rate);
       if (!agg.weight) aggT = h.t;
       agg.add(s, h.ffts);
       specLast = h;
